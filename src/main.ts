@@ -1,6 +1,9 @@
 import './styles.css';
 import Phaser from 'phaser';
 import GameScene from './game/GameScene';
+import { onSessionStart } from './game/actions';
+import { report } from './lib/error';
+import './components/MainUI';
 
 const config: Phaser.Types.Core.GameConfig = {
   type: Phaser.AUTO,
@@ -14,7 +17,12 @@ const config: Phaser.Types.Core.GameConfig = {
   }
 };
 
+window.addEventListener('error', (ev) => {
+  report(ev.error || ev.message || 'Unknown error');
+});
+
 window.addEventListener('load', () => {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const game = new Phaser.Game(config);
+  onSessionStart();
 });
