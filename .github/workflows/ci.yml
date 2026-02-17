@@ -24,10 +24,16 @@ jobs:
       - name: Run unit tests
         run: npm test
 
+      - name: Typecheck (tsc)
+        run: npm run typecheck
+
       - name: Build assets (assets:build)
         run: |
           npm run assets:build
           npm run assets:verify
+
+      - name: Accessibility check (a11y)
+        run: npm run a11y
 
       - name: Build production bundle
         run: npm run build
