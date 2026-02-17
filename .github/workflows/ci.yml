@@ -24,6 +24,9 @@ jobs:
       - name: Run unit tests
         run: npm test
 
+      - name: Validate save migrations (scripts/validate-save.js)
+        run: npm run validate-save
+
       - name: Typecheck (tsc)
         run: npm run typecheck
 
