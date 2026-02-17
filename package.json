@@ -6,6 +6,8 @@
     "dev": "vite",
     "build": "vite build",
     "start": "vite preview --port 5173",
+    "assets:build": "node tools/assets-build.js",
+    "assets:verify": "node tools/verify-assets.js",
     "test": "jest --passWithNoTests",
     "test:e2e": "playwright test"
   },
