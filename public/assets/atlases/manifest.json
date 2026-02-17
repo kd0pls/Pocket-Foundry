@@ -1,0 +1,16 @@
+{
+  "generatedAt": "2026-02-17T22:56:11.826Z",
+  "atlases": [
+    {
+      "name": "logo",
+      "formats": [
+        "webp",
+        "png"
+      ],
+      "files": [
+        "logo.webp",
+        "logo.png"
+      ]
+    }
+  ]
+}
