@@ -24,8 +24,19 @@ jobs:
       - name: Run unit tests
         run: npm test
 
+      - name: Build assets (assets:build)
+        run: |
+          npm run assets:build
+          npm run assets:verify
+
       - name: Build production bundle
         run: npm run build
+
+      - name: Upload built asset atlases
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlases
+          path: public/assets/atlases
 
       - name: Install Playwright browsers
         run: npx playwright install --with-deps
